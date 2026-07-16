@@ -413,14 +413,18 @@ public class ConfigManager(IConfiguration configuration, ILogger<ConfigManager> 
     public static void ValidateConfig()
     {
         var configPath = Path.Combine(Shared.RootDirectory, "appsettings.json");
+        ValidateConfig(configPath);
+    }
 
+    internal static void ValidateConfig(string configPath)
+    {
         try
         {
             if (!File.Exists(configPath))
             {
                 File.WriteAllText(configPath, "{}");
                 global::System.Diagnostics.Trace.TraceInformation(
-                    "Created default empty config file: {Path}",
+                    "Created default empty config file: {0}",
                     configPath
                 );
                 return;
@@ -431,7 +435,7 @@ public class ConfigManager(IConfiguration configuration, ILogger<ConfigManager> 
             {
                 File.WriteAllText(configPath, "{}");
                 global::System.Diagnostics.Trace.TraceWarning(
-                    "Config file was empty, reset to empty: {Path}",
+                    "Config file was empty, reset to empty: {0}",
                     configPath
                 );
                 return;
@@ -443,7 +447,7 @@ public class ConfigManager(IConfiguration configuration, ILogger<ConfigManager> 
             {
                 File.WriteAllText(configPath, "{}");
                 global::System.Diagnostics.Trace.TraceWarning(
-                    "Config file was not valid JSON, reset to empty: {Path}",
+                    "Config file was not valid JSON, reset to empty: {0}",
                     configPath
                 );
                 return;
@@ -455,7 +459,7 @@ public class ConfigManager(IConfiguration configuration, ILogger<ConfigManager> 
         {
             File.WriteAllText(configPath, "{}");
             global::System.Diagnostics.Trace.TraceWarning(
-                "Config file was corrupted, reset to empty: {Path}",
+                "Config file was corrupted, reset to empty: {0}",
                 configPath
             );
         }
